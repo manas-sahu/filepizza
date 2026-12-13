@@ -10,7 +10,7 @@ if (typeof window !== 'undefined') {
   streamSaver.mitm = `${window.location.protocol}//${window.location.host}/stream.html`
 }
 
-type DownloadFileStream = {
+export type DownloadFileStream = {
   name: string
   size: number
   stream: () => ReadableStream<Uint8Array>
@@ -46,7 +46,7 @@ export function streamDownloadMultipleFiles(
   const readableZipStream = createZipStream({
     start(ctrl) {
       for (const file of files) {
-        ctrl.enqueue(file as unknown as ArrayBufferView)
+        ctrl.enqueue(file)
       }
       ctrl.close()
     },

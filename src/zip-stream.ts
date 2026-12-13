@@ -61,7 +61,7 @@ const pump = (zipObj) =>
   })
 
 export function createZipStream(
-  underlyingSource: UnderlyingSource<any>,
+  underlyingSource: UnderlyingDefaultSource<import('./utils/download').DownloadFileStream>,
 ): ReadableStream {
   const files = Object.create(null)
   const filenames = []
